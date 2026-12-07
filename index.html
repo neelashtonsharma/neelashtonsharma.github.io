@@ -1,158 +1,56 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Neel Ashton Sharma</title>
-  <style>
-    :root {
-      --bg: #dce1e7;
-      --text: #26302e;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Georgia, "Times New Roman", serif;
-    }
-
-    body {
-      min-height: 100vh;
-    }
-
-    .page {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      padding: 34px 44px;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 38px;
-    }
-
-    .topbar a {
-      color: var(--text);
-      text-decoration: none;
-      font-size: 18px;
-      border-bottom: 1px solid currentColor;
-      padding-bottom: 4px;
-    }
-
-    .topbar a:hover {
-      opacity: 0.7;
-    }
-
-    .hero {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 48px;
-      width: 100%;
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-
-    .copy {
-      flex: 1 1 420px;
-      max-width: 650px;
-      padding-right: 20px;
-    }
-
-    h1 {
-      margin: 0;
-      font-weight: 400;
-      line-height: 1.06;
-      letter-spacing: -0.02em;
-      font-size: clamp(44px, 5vw, 84px);
-    }
-
-    .image-wrap {
-      flex: 0 0 auto;
-      width: clamp(320px, 36vw, 520px);
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-    }
-
-    .hero-image {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 78vh;
-      object-fit: contain;
-    }
-
-    @media (max-width: 900px) {
-      .page {
-        padding: 24px;
-      }
-
-      .topbar {
-        justify-content: flex-start;
-        gap: 20px;
-        flex-wrap: wrap;
-      }
-
-      .topbar a {
-        font-size: 16px;
-      }
-
-      .hero {
-        justify-content: flex-start;
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 28px;
-        padding-top: 44px;
-      }
-
-      .copy {
-        max-width: 100%;
-        padding-right: 0;
-      }
-
-      h1 {
-        font-size: clamp(34px, 10vw, 56px);
-      }
-
-      .image-wrap {
-        width: min(82vw, 460px);
-        align-self: center;
-        justify-content: center;
-      }
-
-      .hero-image {
-        max-height: none;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neel Ashton Sharma</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&amp;display=swap">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { color: #26302e; font-family: Garamond, 'EB Garamond', Georgia, serif; background: #dce3eb; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #dce3eb url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAFoA4QDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6SooorqMQoooxQAUUYpaAEpaKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAIpKWigBKKXFGKAEopcUYoASijFFABRRRQAUhpaSgBKKXFGKAEop1JigBKKXFGKAEopcUYoASilxRigBKKMUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAJiilooAbRSkUYoASiiigANJilooATFFLQRQAlFFFABRRRQAUUUUAFIRS0UAJikp1FADaKXFJQAUUUUAFBoooASilxSUAFJS0UAJikp1IRQAlFFFABSGlooAbRS0lAAaSlpCKACiiigBCKSnUhFACUUUUAFFFFABRRRQBfooooABS0CigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigApDS0GgBKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigBDRilooAbilxS0UAJijFLRQAlLRRQAUUUUAFFFFABSEUtFADaKXFJQAUUUUAFFFFABRRRQAhpKdSGgBKKKKACiiigAoxRRQAlFLSUAFFFFABRRRQAUUUUAFIaWkIoASilNJQAUUUUAFBoooASiiigAooooAaaKD1ooAKKKKAENJTj0ptABRRRQAhopTSUAFIaWigBtFKaSmAUUUUgCiiigC+OtGKWigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAA0lLSUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAIaSnUhFACUUUUAFFFFABQaKKAEpKU0lABRRRQAUUUUAFIaWgigBKKKKACiiigAooooAKKKKAENJSmkoAKKKKACiiigBDRSmkoAKKKKAENJSnpSUAFFFFABSUtIetACUUUUABpKU0lABRRRQAhpKdSGhAJRRRQAUUUUAaFFFFABRRRQAUUUUAFFFKBSAMUYpaKLgJilxRRQAmKMUtFIBMUUtFO4DaKU0lABRRRTAKKKKACiiigAooooAKKKKACiiigAooooASilNJQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAhFJTqaaACiiigAooooAKSlooAbRSkUlABRRRQAUUUUAFBFFFACUUuKQigAooooAKKKKACm06kNACUUUUAFFFFAAelJSnpSUAFFFFACHpSU6m0AFFFFABSHrS0h60AJRRRQAUhpaDQAlFFFABRRRQA2ilNJTAKKKKANCiiikAUUUUAFFFKKAAUtFFSAUUUUAFFFFNAFFFFFgCiiilYApMUtFMBtFOoouA2inUhpgJRSkUlABRRRQAUUUUAFFFFABRRRQAUYoooASilpKACiiigAooooAKKKKACiiigAooxS4oASijFGKACijFGKACijFGKACiiigAooooAKKKKACiiigAooooAKKKKACmmnUUANopcUmKACiiigAooooAKQ0tFADaKU0lABRRRQAUUUUAFFFFACUUHrRQAUUUUAFFFFADaKU0lABRRRQAGkpaQ0AFFFFABTTTqQ0AJRRRQAUhpaDQA2iiigAooooASig0UAFFFFACGkp1JihAJRRRTA0KKKKQBRRS4pAApaKKQBRRRQAUUUUAFFFFNAFFFFMAooooAKKKKQBRRRSAKKKKYBSYpaKYDaKXFGKQCUUUUwCiiigAooooAKKKKACiiigBDRS0YoASlAoooAKMUUUAGKKKKACiiigAooooAKKKKACiiigAoxRRQAmKKWigBMUYpaKAEopaSgAooooAKKKKACiiigAooooAQ0lKaSgAooooAKKKKACjFFFADaKUikoAKKKKACiiigANJS0EUAJRRRQAUUUUABptOpDQAlFFFABSGloNACUUUUAFFFFADaKU0lABRRRQAhpKU0lABRRRQAGkpaSgAooooAKKKKAEPWiloouBepRQaBSAMUtFFIAooooAKKKKACiiimAUUUUwCiiigAooooAKKKKQBRRRSAKKKKaAKKKKYBRRRSAQ0lOooAbRS4oxTASiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAA0lLRQAlFKaSgAooooAKKKKACkNLSHpQAlFFFABRRRQAUUUUAFIRS0UAJSUppKACiiigAooooASig0UAFFFFABSGlpDQAlFFFABRRRQAlFBooAKKKKACmmnUhoASiiigANNp1JQAlFFFABQaKKAEooooAKKKKACiiigDQoooqQCiiigAooooAKKKKaAKKKKYBRRRQAUUUUAFFFFABRRRQAUUUUgCiiigAooopgFFFFABRRRQAUUUUAJikp1BoAbRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAhooNFABRRRQAUh6UtFADaKUikoAKKKKACiiigAooooAQ0lKaSgAooooAKKKKAA9KSlpKACiiigAooooATFJTjTaACiiigANJS0hoAKKKKACkNLSUAJRRRQAUhpaKAG0UpFJQAUUUUAJRS0lABRRRQAUUUUAaFFFFSAUUUUAFFFFABRRRVAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAIaSnUmKAEopcUlABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFIaWkNABRRRQAUUUUAFJilooAbRS0mKACiiigAooooAQ0lOpCKAEopaSgAooooAKKKKAENFKaSgAooooAKbTqQ0AJRRRQAUGiigBKKDRQAUUUUANopTSUAFFFFAAabTqQ9aAEooooAKCKKKAEopTSUAFFFFAGhRRRUgFFFFOwBRRRTAKKKKACiiigAooooAKKKKACigUtIBKKU0mKACiiigAooopgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFACEUEUtFADaKXFLQA2ilxRigBKKdSYpAJRTqKAG0U6imA2inUUANop1IaAEooooAKKKKACiiigAooooAKKKKACiiigAooooAQ0UppKACiiigAooooAKKKKAEIpKdTaACiiigAooooAQ0lOptABRRRQAUUUUAFBooNACUUUUAFIaWg0ANooooAKKKKAA9KSlPSkoAKKKKAENJS0lABRRRQAUhpaKAG0UppKACiiigAPSkpTSUAFFFFAGgetFB60UgCiiimAUUUUAFFFFABRS0UrgJRiloouAlLiiii4ABRRRSAKKKKACiiigAxSUtFO4CUUtFFwEooNFMAooooAKKKKACiiigAooopAFFFFMAooooAKKKKACiiigAoooqQCiiimgCiiimAUUUUAFFFFACEUYpaKAExS0UUAIaSnUUANopaSgAooooAKKKKACiiigAPSkpaTFABRRRQAUUUUAFFFFABTadSYoASiiigAooooAKDRRQA2ilIooASiiigAooooAD0pKU0lABRRRQAhFJTqbQAUUUUAFJS0hoAKKKKACkNLSGgBKKKKACiiigBDSU6m0AFFFFABSGloNACUUUUwNCiiikAUUUUAFFFFABQKKXFIAooopAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABSEUtFACUUtGKdwEooNFMAooooAKKKKACiiigAooooAKKKKQBRRRTAKKKKVgCiiimAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUhFLRQAlJTqQ0AJRRRQAUUUUAFFFFACUUppKACiiigAooooAKKKKAGmilpKACiiigAooooAKQ0tFADaKUikoAKKKKACkPWlooASig0UAFIaWigBtFFFABSGloNACUUUUAFFFFADTRSnpSUAFFFFABSGloNADaKKKACiiigAooooAv0UUUAFFGKWlcLCYpaKKQwooooEFFFFABRRRQAUUUUAFFFFABRS4oxQAlFFFABRRRQAUUUUAFFFFABRRRQAUYoooATFGKWg07gJRQaKYBRRRQAUUUUAFFFFIAooopgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABSEUtFADaKKKACiiigAooooAQiilpCKACiiigAooooAKQilooATFJTqbQAUUUUAFFFFABSGlooAbRSmkoAKKKKAA0lLSGgAooooAQ0lONNoAKKKKAEopTSUAFFFFABTTTqKAG0UUUAFFFFADaKU9aSgAooooAKKKKANCiiipAKKKKACiiigAooooAKKKKACiiigAooop2AWlpBS0hoKKKKACg0UUANopSKSgQUUUUAFFFFABRRRQAUUUUAFFFFABQaKKAEopaSmAUUUUwCilNGKVwEooopgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAU2nUhoASiiigAooooAKKKKAENFLSGgAooooAKKKKACkNLRQA2ilIpKACiiigAooooADTadSGgBKKKKACg0UGgBKKKKACkNLRQA2iiigApCKWigBKKKKACiiigBDSUppKACiiigBDSU402gAooooAKKKKANCiiipAKKKKACiiigAooooAKKKKYBRRRTAKWgUtK4BRRRSGFFFFABRRRQAUhFLRQAlJTqQ0CEooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoxRRQAmKMUtFO4CYopaKLgJRS4oxRcBKKXFIRQAUUUUwCiiigAooooAKKKKACiiigAooooAKDRRQA2ilNJQAUUUUAFFFFABRRRQAmKKWjFACUUGigAooooAKTFLRQA2ilNJQAUUUUAFFFFACEUlOpKAEooooAQ0UtJQAUUUUAIaSlNJQAUUUUAIaKU0lABRRRQAU006kNACUUUUAFIaWigBtFLSUAFFFFAGhRRRUgFFFFABRRRQAUUUU7AFFFLTAKMUoopXCwUUUUhhRRRQAUUUUAFFFFABRRRQAUh60tIaEDEooopiCiiiiwBRRRSAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAxSYpaKAExRS0U7gGKMUUUgDFJilooASilpDTAKKKKYBRRRQAGkxS0UANopTSUAFFFFABRRRQAUUUUAFIRS0UAJRSmkoAKKKKACkpaKAExSGnUhoASiiigAoNFFADaKcabQAUGiigBKKDRQAUhFLRQA2ig0UAFBoooASilNJQAUUUUANNFKaSgAooooAQ0lKaSgAooooA0KKWkqQCiiimAUUUUwClopaQBRRRSGFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFACGilop3Cw2ilpKYgoooqQCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACg0UGgBKKKKoAooooAKKKKACkxS0UAJikp1JigBKKXFJQAUUUUAFFFFABQaKKAEopaQ0AFFFFABRRRQAhFIadSGgBKKKKACkNLSGgBKKKKAEPWilNJQAUUUUAIaSnU2gAooooAKQ0tBoASiiigBD0pKdTTQAUUUUAFNp1IetACUUUUAaVIaWipGNopTSVQgpaSlHWkAtFFFIYUUUUAFFFFABRRRQAUUUUCYUUUUAFFFFAwooooAKKKKACiiigBDSUtJTEFFFFIAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiinYAoooosAUUUUgCiiigAooooAKKKKACiiigAoPSig9KAEoooqgCiiigAooooAKKKKACiiigApMUtFACGkp1IRQAlFLikoAKKKKACiiigBCKKWigBKKDRQAUUUUANNFLSUAFBoooAbRSmkoAKQ0tFACUUUUAFIaWkNACUUUUAFFFFACUUGigApDS0UANooooAKQ0tFADaKdRQBoUUUVIxDSUpopoQlKOtBoFAC0UUUhhRRRQAUUUUAFFFFAgooooAKKKKACiiigYUUUUAFFFFABQaKQ0AJRRRVCCiiigAooopAFFFFIAooooAKKKKACiiigAooopgFFFFABRRRQAUUUUwCiiigAooopAFFFFKwBRRRQAUUUUAFFFFABRRRQAmKKWgincBKKKKYBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFACEUlOooAbRS4pKACiiigApKWg0AJRRRQAUhpaKAG0UGigAptOpDQAlFFFAAaSlpKACiiigBDSU6m0AFFFFAAaSlPSkoAKKKKAENJS0lABRRRQAUUUUAaFFFFSMKTFLRQAhoFLRQKwUUUUDCiiigAooooEFFFFABRRRQAUUUUAFFFFABRRRQMKKKKBBSGloPSgBtFFFUAUUUUAFFFFABRRRUgFFFFABRRRQAUUUUAFFFFUAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUgCiiiiwBRRRSAKKKKACiiigApCKWigBKKXFJincAooopgFFGKMUgCiiimAUUUUAFFFFABRRRQAUGiigBtFKaSgAooooADSUtBoASiiigBDSU6m0AFBoooAbRSkUlABQaKKAEooooAKQ0tB6UANooooAKSlpDQAUUUUAFNNOpDQAlFFFABRRRQBoUUUVIwooooAKKKKACiiigAooooBhRRRQIKKKKACiiigAooooAKKKKACiiigAooooAKD0ooPSgBtFFFUAUUUUAFFFFIAooopAFFFFABRRRQAUUUUAFFFFUAUUUUAFFFLQAlFOxRSuFhKMUtFFx2EopaKLhYTFJTqKLhYSkp1Jii4rCUUUUwCiiilYAooopAFFFFABRRRQAUUUUAFFFFABRRRQAUYoooAMUYoooASiloIp3ASijFFABRRRTAKQ0tFADaKdTaACiiigBKKDRQAUhpaKAG0UUUAFIaWg0ANooooADSUtJQAUUUUAIaSnGm0AFBoooASig0UAFIaWkNACUUUUAFFFFAGhRRRUjCiiigAooooAKKKKACiiigAooooEFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFB6UUh6UAJRRRVAFFLRSASiiikAUUUUAFFFFABRRRQAUUUUAFFFFMAooopgFKKSlFAC0UUVIwooooAKKKKACiiigAooooAQ0lKaSmIKKKKYBRRRUgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAGKSlop3ASiiimAUhpaKAG0UUUAFIRS0UAJRQaKAENJTqbQAUGig0ANooooAKQ0tBoASiiigANNpxptABRRRQAhooNFABSUtFADaKU9KSgAooooA0TSUUVIwoJoooATNGaKKYhaKKKQwooooAKKKKACiiigQUUUUAFFFFABRRRQMKKKKACiiigBDSUUUxBRRRQwFooopDQlFFFAMKKKKBBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFO4Cg0tFFIYUUUUAFBoooASjNFFAgzRmiigYGkoooEwooooAKKKKACiiigAzRmiinYAzRmiiiwBmjNFFFgCiiikAUUUUAFFFFABRRRQAUUUUAFFFFACHrRRRTAKKKKYCGkoooAKKKKAA0lFFABTaKKACkNFFACUUUUAFBoooASiiigBtFFFABSGiigAooooAKKKKAEPSkoooAKKKKAP/Z") center / 100% 100% no-repeat;
+}
+nav { position: relative; z-index: 2; display: flex; justify-content: flex-end; gap: clamp(20px, 3vw, 48px); padding: 34px 4%; }
+nav a { color: inherit; font-size: 18px; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
+nav a:hover { opacity: .7; }
+nav a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+h1 { position: absolute; z-index: 2; left: 8.5%; top: 22%; margin: 0; font-size: clamp(44px, 5.2vw, 78px); font-weight: 400; line-height: 1.05; letter-spacing: 0; }
+h1 span { display: block; white-space: nowrap; }
+.eagle { position: absolute; z-index: 0; right: 0; bottom: 0; width: min(960px, 76vw, 125vh); height: auto; display: block;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%), linear-gradient(to bottom, transparent, #000 12%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 22%), linear-gradient(to bottom, transparent, #000 12%);
+  mask-composite: intersect;
+}
+@media (max-width: 850px) {
+  .hero { display: flex; flex-direction: column; }
+  nav { padding: 24px 7%; gap: 24px; }
+  nav a { font-size: 16px; }
+  h1 { position: relative; left: auto; top: auto; margin: 36px 7% 0; font-size: clamp(38px, 8vw, 64px); }
+  .eagle { position: relative; right: auto; bottom: auto; width: min(100%, 650px); margin: auto 0 0 auto; flex-shrink: 0;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%);
+    -webkit-mask-composite: source-over;
+    mask-image: linear-gradient(to bottom, transparent, #000 18%);
+    mask-composite: add;
+  }
+}
+</style>
 </head>
 <body>
-  <main class="page">
-    <nav class="topbar" aria-label="Personal links">
-      <a href="https://www.linkedin.com/in/neel-ashton-sharma/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://www.instagram.com/neel.photography/" target="_blank" rel="noopener noreferrer">Photography</a>
-    </nav>
-
-    <section class="hero">
-      <div class="copy">
-        <h1>Neel Ashton Sharma</h1>
-      </div>
-
-      <div class="image-wrap">
-        <img class="hero-image" src="eagle.jpg" alt="Bald eagle perched on a branch, photographed by Neel Ashton Sharma">
-      </div>
-    </section>
-  </main>
+<main class="hero">
+  <nav aria-label="Personal links">
+    <a href="https://www.linkedin.com/in/neel-ashton-sharma/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://www.instagram.com/neel.photography/" target="_blank" rel="noopener noreferrer">Photography</a>
+  </nav>
+  <h1><span>Neel Ashton</span><span>Sharma</span></h1>
+  <img class="eagle" src="eagle.jpg" alt="Bald eagle perched on a branch, photographed by Neel Ashton Sharma">
+</main>
 </body>
 </html>
