@@ -5,114 +5,154 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Neel Ashton Sharma</title>
   <style>
+    :root {
+      --bg: #dce1e7;
+      --text: #26302e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
-      width: 100%;
-      height: 100%;
-      background: #dce1e7;
-      color: #26302e;
+      background: var(--bg);
+      color: var(--text);
       font-family: Georgia, "Times New Roman", serif;
     }
 
-    .hero {
-      position: relative;
+    body {
       min-height: 100vh;
-      overflow: hidden;
-      background: #dce1e7;
     }
 
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, #dce1e7 0%, #dce1e7 18%, rgba(220,225,231,0.55) 42%, rgba(220,225,231,0) 62%);
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .hero-image {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center center;
-      z-index: 0;
-    }
-
-    nav {
-      position: absolute;
-      top: 34px;
-      right: 44px;
-      z-index: 2;
+    .page {
+      min-height: 100vh;
       display: flex;
-      gap: 38px;
-      align-items: center;
+      flex-direction: column;
+      padding: 34px 44px;
     }
 
-    nav a {
-      color: #26302e;
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 38px;
+    }
+
+    .topbar a {
+      color: var(--text);
       text-decoration: none;
       font-size: 18px;
-      border-bottom: 1px solid #26302e;
+      border-bottom: 1px solid currentColor;
       padding-bottom: 4px;
     }
 
-    nav a:hover {
+    .topbar a:hover {
       opacity: 0.7;
     }
 
+    .hero {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .copy {
+      flex: 1 1 420px;
+      max-width: 650px;
+      padding-right: 20px;
+    }
+
     h1 {
-      position: absolute;
-      left: 9%;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 2;
       margin: 0;
-      font-size: clamp(42px, 5.2vw, 84px);
       font-weight: 400;
-      line-height: 1.08;
+      line-height: 1.06;
       letter-spacing: -0.02em;
-      max-width: 55%;
-      color: #26302e;
+      font-size: clamp(44px, 5vw, 84px);
+    }
+
+    .image-wrap {
+      flex: 0 0 auto;
+      width: clamp(320px, 36vw, 520px);
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .hero-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 78vh;
+      object-fit: contain;
     }
 
     @media (max-width: 900px) {
-      nav {
-        top: 24px;
-        right: 24px;
-        gap: 20px;
+      .page {
+        padding: 24px;
       }
 
-      nav a {
+      .topbar {
+        justify-content: flex-start;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .topbar a {
         font-size: 16px;
       }
 
-      h1 {
-        left: 7%;
-        top: 24%;
-        transform: none;
-        max-width: 80%;
-        font-size: clamp(34px, 9vw, 56px);
+      .hero {
+        justify-content: flex-start;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 28px;
+        padding-top: 44px;
       }
 
-      .hero::before {
-        background: linear-gradient(180deg, #dce1e7 0%, #dce1e7 20%, rgba(220,225,231,0.48) 38%, rgba(220,225,231,0) 56%);
+      .copy {
+        max-width: 100%;
+        padding-right: 0;
+      }
+
+      h1 {
+        font-size: clamp(34px, 10vw, 56px);
+      }
+
+      .image-wrap {
+        width: min(82vw, 460px);
+        align-self: center;
+        justify-content: center;
+      }
+
+      .hero-image {
+        max-height: none;
       }
     }
   </style>
 </head>
 <body>
-  <section class="hero">
-    <img class="hero-image" src="eagle.jpg" alt="Bald eagle perched on a branch, photographed by Neel Ashton Sharma">
-
-    <nav aria-label="Personal links">
+  <main class="page">
+    <nav class="topbar" aria-label="Personal links">
       <a href="https://www.linkedin.com/in/neel-ashton-sharma/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="https://www.instagram.com/neel.photography/" target="_blank" rel="noopener noreferrer">Photography</a>
     </nav>
 
-    <h1>Neel Ashton Sharma</h1>
-  </section>
+    <section class="hero">
+      <div class="copy">
+        <h1>Neel Ashton Sharma</h1>
+      </div>
+
+      <div class="image-wrap">
+        <img class="hero-image" src="eagle.jpg" alt="Bald eagle perched on a branch, photographed by Neel Ashton Sharma">
+      </div>
+    </section>
+  </main>
 </body>
 </html>
